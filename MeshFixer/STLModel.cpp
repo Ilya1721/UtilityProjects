@@ -25,7 +25,7 @@ void writeXYZ(std::string& buffer, const glm::vec3& xyz)
 
 std::vector<Vertex> read(const std::string& path)
 {
-  std::ifstream file(path);
+  std::ifstream file(path, std::ios::binary);
   std::string content {FileIterator(file), FileIterator()};
   auto pointer = content.c_str() + 80;
   auto trianglesCount = *reinterpret_cast<const uint32_t*>(pointer);
@@ -59,6 +59,6 @@ void write(const std::vector<Vertex>& vertices, const std::string& path)
     }
     content.append("", sizeof(uint16_t));
   }
-  std::ofstream file(path);
+  std::ofstream file(path, std::ios::binary);
   file << content;
 }

@@ -30,6 +30,19 @@ struct Vertex
   glm::vec3 normal;
 };
 
+struct ProjectedVertex
+{
+  glm::vec2 pos;
+  Vertex* originalVertex;
+};
+
+struct Triangle
+{
+  Vertex* v1;
+  Vertex* v2;
+  Vertex* v3;
+};
+
 struct HalfEdge
 {
   HalfEdge* next {};
@@ -50,19 +63,13 @@ class Mesh
   Mesh(const std::vector<Vertex>& vertices);
   const std::vector<Vertex>& getVertices() const;
   std::vector<Vertex> fixHoles() const;
+  std::vector<Vertex> fixHolesEarClipping() const;
 
  private:
   void build();
   void createFace(size_t startVertexIdx);
   std::array<Vertex*, 3> getFaceVertices(size_t startVertexIdx);
-  std::array<std::unique_ptr<HalfEdge>, 3> createFaceHalfEdges(
-    const std::array<Vertex*, 3>& vertices, Face* face
-  );
   std::vector<HalfEdge*> getHolesStartHalfEdges() const;
-  glm::vec3 getHoleCenter(HalfEdge* startHalfEdge) const;
-  std::array<Vertex, 3> getHoleFaceVertices(
-    const glm::vec3& holeCenter, HalfEdge* holeHalfEdge
-  ) const;
   void addFaceHalfEdgesStartEndPairs(
     const std::array<std::unique_ptr<HalfEdge>, 3>& faceHalfEdges
   );
